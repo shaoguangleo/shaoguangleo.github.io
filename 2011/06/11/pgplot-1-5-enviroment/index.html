@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 6.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"shaoguangleo.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="PGPLOT环境配置详解PGPLOT的正确运行需要适当的环境配置。本文档详细介绍如何设置环境变量、配置系统路径，以及解决常见的环境配置问题。 环境变量概述核心环境变量PGPLOT主要依赖以下环境变量：    变量名 用途 默认值 必需性    PGPLOT_DIR PGPLOT库文件路径 无 必需   PGPLOT_DEV 默认输出设备 无 推荐   LD_LIBRARY_PATH 动态库搜索路径">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PGPLOT环境配置详解">
+<meta property="og:url" content="http://shaoguangleo.github.io/2011/06/11/pgplot-1-5-enviroment/index.html">
+<meta property="og:site_name" content="浩瀚宇宙 灿烂星空">
+<meta property="og:description" content="PGPLOT环境配置详解PGPLOT的正确运行需要适当的环境配置。本文档详细介绍如何设置环境变量、配置系统路径，以及解决常见的环境配置问题。 环境变量概述核心环境变量PGPLOT主要依赖以下环境变量：    变量名 用途 默认值 必需性    PGPLOT_DIR PGPLOT库文件路径 无 必需   PGPLOT_DEV 默认输出设备 无 推荐   LD_LIBRARY_PATH 动态库搜索路径">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2011-06-11T15:30:02.000Z">
+<meta property="article:modified_time" content="2026-08-06T14:55:18.260Z">
+<meta property="article:author" content="郭大侠">
+<meta property="article:tag" content="pgplot">
+<meta property="article:tag" content="setup">
+<meta property="article:tag" content="configuration">
+<meta property="article:tag" content="environment">
+<meta property="article:tag" content="variables">
+<meta property="article:tag" content="system">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="http://shaoguangleo.github.io/2011/06/11/pgplot-1-5-enviroment/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>PGPLOT环境配置详解 | 浩瀚宇宙 灿烂星空</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=a8cfacb0a536bd846d2fd545cedb4d61"></script>
+    <script>
+      if (CONFIG.hostname === location.hostname) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'a8cfacb0a536bd846d2fd545cedb4d61');
+      }
+    </script>
+
+
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?a8cfacb0a536bd846d2fd545cedb4d61";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="浩瀚宇宙 灿烂星空" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">浩瀚宇宙 灿烂星空</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">工作和生活中的七七八八</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-schedule">
+
+    <a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>日程表</a>
+
+  </li>
+        <li class="menu-item menu-item-sitemap">
+
+    <a href="/sitemap.xml" rel="section"><i class="fa fa-sitemap fa-fw"></i>站点地图</a>
+
+  </li>
+        <li class="menu-item menu-item-commonweal">
+
+    <a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>公益 404</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://shaoguangleo.github.io/2011/06/11/pgplot-1-5-enviroment/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="郭大侠">
+      <meta itemprop="description" content="郭大侠的博客">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="浩瀚宇宙 灿烂星空">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          PGPLOT环境配置详解
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2011-06-11 23:30:02" itemprop="dateCreated datePublished" datetime="2011-06-11T23:30:02+08:00">2011-06-11</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-08-06 22:55:18" itemprop="dateModified" datetime="2026-08-06T22:55:18+08:00">2026-08-06</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/PGPLOT/" itemprop="url" rel="index"><span itemprop="name">PGPLOT</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv">...</span>
+            </span>
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus：</span>
+    
+    <a title="disqus" href="/2011/06/11/pgplot-1-5-enviroment/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2011/06/11/pgplot-1-5-enviroment/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2011/06/11/pgplot-1-5-enviroment/#valine-comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2011/06/11/pgplot-1-5-enviroment/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  <br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>6.9k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>6 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <h1 id="PGPLOT环境配置详解"><a href="#PGPLOT环境配置详解" class="headerlink" title="PGPLOT环境配置详解"></a>PGPLOT环境配置详解</h1><p>PGPLOT的正确运行需要适当的环境配置。本文档详细介绍如何设置环境变量、配置系统路径，以及解决常见的环境配置问题。</p>
+<h2 id="环境变量概述"><a href="#环境变量概述" class="headerlink" title="环境变量概述"></a>环境变量概述</h2><h3 id="核心环境变量"><a href="#核心环境变量" class="headerlink" title="核心环境变量"></a>核心环境变量</h3><p>PGPLOT主要依赖以下环境变量：</p>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>用途</th>
+<th>默认值</th>
+<th>必需性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PGPLOT_DIR</code></td>
+<td>PGPLOT库文件路径</td>
+<td>无</td>
+<td>必需</td>
+</tr>
+<tr>
+<td><code>PGPLOT_DEV</code></td>
+<td>默认输出设备</td>
+<td>无</td>
+<td>推荐</td>
+</tr>
+<tr>
+<td><code>LD_LIBRARY_PATH</code></td>
+<td>动态库搜索路径</td>
+<td>系统默认</td>
+<td>必需</td>
+</tr>
+<tr>
+<td><code>PGPLOT_FONT</code></td>
+<td>字体文件路径</td>
+<td>系统默认</td>
+<td>可选</td>
+</tr>
+<tr>
+<td><code>PGPLOT_DRIVER_PATH</code></td>
+<td>设备驱动路径</td>
+<td>系统默认</td>
+<td>可选</td>
+</tr>
+</tbody></table>
+<h3 id="系统特定变量"><a href="#系统特定变量" class="headerlink" title="系统特定变量"></a>系统特定变量</h3><p>不同操作系统可能需要额外的环境变量：</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>额外变量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linux</td>
+<td><code>LD_LIBRARY_PATH</code></td>
+<td>动态库路径</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>DYLD_LIBRARY_PATH</code></td>
+<td>动态库路径</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>PATH</code></td>
+<td>可执行文件和库路径</td>
+</tr>
+<tr>
+<td>Solaris</td>
+<td><code>LD_LIBRARY_PATH</code></td>
+<td>动态库路径</td>
+</tr>
+</tbody></table>
+<h2 id="详细配置说明"><a href="#详细配置说明" class="headerlink" title="详细配置说明"></a>详细配置说明</h2><h3 id="1-PGPLOT-DIR"><a href="#1-PGPLOT-DIR" class="headerlink" title="1. PGPLOT_DIR"></a>1. PGPLOT_DIR</h3><p><strong>作用</strong>：指定PGPLOT库文件和头文件的安装目录</p>
+<p><strong>设置方法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.bashrc 或 ~/.zshrc 中添加</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者在 ~/.profile 中添加</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br></pre></td></tr></table></figure>
+
+<p><strong>常见路径</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 系统安装</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/lib/pgplot</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/lib/pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 用户安装</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=<span class="variable">$HOME</span>/pgplot</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/opt/pgplot</span><br></pre></td></tr></table></figure>
+
+<p><strong>验证设置</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查变量是否设置</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查目录是否存在</span></span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查库文件</span></span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span>/lib*</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-PGPLOT-DEV"><a href="#2-PGPLOT-DEV" class="headerlink" title="2. PGPLOT_DEV"></a>2. PGPLOT_DEV</h3><p><strong>作用</strong>：设置PGPLOT的默认输出设备</p>
+<p><strong>设置方法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置默认设备</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者设置文件输出设备</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/PS</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/PNG</span><br></pre></td></tr></table></figure>
+
+<p><strong>常用设备设置</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 开发环境</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"></span><br><span class="line"><span class="comment"># 生产环境</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/PS</span><br><span class="line"></span><br><span class="line"><span class="comment"># 网页输出</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/PNG</span><br><span class="line"></span><br><span class="line"><span class="comment"># 学术论文</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/PDF</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-LD-LIBRARY-PATH"><a href="#3-LD-LIBRARY-PATH" class="headerlink" title="3. LD_LIBRARY_PATH"></a>3. LD_LIBRARY_PATH</h3><p><strong>作用</strong>：指定动态链接库的搜索路径</p>
+<p><strong>设置方法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 添加到现有路径</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者完全替换</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$PGPLOT_DIR</span>:<span class="variable">$LD_LIBRARY_PATH</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>系统特定设置</strong>：</p>
+<h4 id="Linux系统"><a href="#Linux系统" class="headerlink" title="Linux系统"></a>Linux系统</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.bashrc 中添加</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:/usr/local/pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者添加到系统级配置</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;/usr/local/pgplot&quot;</span> | sudo <span class="built_in">tee</span> -a /etc/ld.so.conf.d/pgplot.conf</span><br><span class="line">sudo ldconfig</span><br></pre></td></tr></table></figure>
+
+<h4 id="macOS系统"><a href="#macOS系统" class="headerlink" title="macOS系统"></a>macOS系统</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.zshrc 或 ~/.bash_profile 中添加</span></span><br><span class="line"><span class="built_in">export</span> DYLD_LIBRARY_PATH=<span class="variable">$DYLD_LIBRARY_PATH</span>:/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> DYLD_FRAMEWORK_PATH=<span class="variable">$DYLD_FRAMEWORK_PATH</span>:/usr/local/pgplot</span><br></pre></td></tr></table></figure>
+
+<h4 id="Windows系统"><a href="#Windows系统" class="headerlink" title="Windows系统"></a>Windows系统</h4><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"># 在系统环境变量中添加</span><br><span class="line"><span class="built_in">set</span> <span class="built_in">PATH</span>=<span class="variable">%PATH%</span>;C:\pgplot</span><br><span class="line"><span class="built_in">set</span> PGPLOT_DIR=C:\pgplot</span><br></pre></td></tr></table></figure>
+
+<h2 id="完整配置示例"><a href="#完整配置示例" class="headerlink" title="完整配置示例"></a>完整配置示例</h2><h3 id="基础配置"><a href="#基础配置" class="headerlink" title="基础配置"></a>基础配置</h3><h4 id="在-x2F-bashrc-中的配置"><a href="#在-x2F-bashrc-中的配置" class="headerlink" title="在 ~&#x2F;.bashrc 中的配置"></a>在 ~&#x2F;.bashrc 中的配置</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># PGPLOT环境配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 可选配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_FONT=<span class="variable">$PGPLOT_DIR</span>/fonts</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DRIVER_PATH=<span class="variable">$PGPLOT_DIR</span>/drivers</span><br></pre></td></tr></table></figure>
+
+<h4 id="在-x2F-zshrc-中的配置"><a href="#在-x2F-zshrc-中的配置" class="headerlink" title="在 ~&#x2F;.zshrc 中的配置"></a>在 ~&#x2F;.zshrc 中的配置</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># PGPLOT环境配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"><span class="built_in">export</span> DYLD_LIBRARY_PATH=<span class="variable">$DYLD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 可选配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_FONT=<span class="variable">$PGPLOT_DIR</span>/fonts</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DRIVER_PATH=<span class="variable">$PGPLOT_DIR</span>/drivers</span><br></pre></td></tr></table></figure>
+
+<h3 id="高级配置"><a href="#高级配置" class="headerlink" title="高级配置"></a>高级配置</h3><h4 id="多版本PGPLOT支持"><a href="#多版本PGPLOT支持" class="headerlink" title="多版本PGPLOT支持"></a>多版本PGPLOT支持</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 支持多个PGPLOT版本</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR_5_2=/usr/local/pgplot-5.2</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR_5_3=/usr/local/pgplot-5.3</span><br><span class="line"></span><br><span class="line"><span class="comment"># 默认使用最新版本</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=<span class="variable">$PGPLOT_DIR_5_3</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 快速切换版本</span></span><br><span class="line"><span class="built_in">alias</span> pgplot52=<span class="string">&#x27;export PGPLOT_DIR=$PGPLOT_DIR_5_2&#x27;</span></span><br><span class="line"><span class="built_in">alias</span> pgplot53=<span class="string">&#x27;export PGPLOT_DIR=$PGPLOT_DIR_5_3&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="开发环境配置"><a href="#开发环境配置" class="headerlink" title="开发环境配置"></a>开发环境配置</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 开发环境配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEBUG=1</span><br><span class="line"><span class="built_in">export</span> PGPLOT_LOG_LEVEL=DEBUG</span><br><span class="line"></span><br><span class="line"><span class="comment"># 生产环境配置</span></span><br><span class="line"><span class="built_in">alias</span> pgplot-prod=<span class="string">&#x27;export PGPLOT_DEV=/PS &amp;&amp; export PGPLOT_DEBUG=0&#x27;</span></span><br><span class="line"><span class="built_in">alias</span> pgplot-dev=<span class="string">&#x27;export PGPLOT_DEV=/XWINDOW &amp;&amp; export PGPLOT_DEBUG=1&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="配置文件管理"><a href="#配置文件管理" class="headerlink" title="配置文件管理"></a>配置文件管理</h2><h3 id="系统级配置"><a href="#系统级配置" class="headerlink" title="系统级配置"></a>系统级配置</h3><h4 id="x2F-etc-x2F-profile-或-x2F-etc-x2F-environment"><a href="#x2F-etc-x2F-profile-或-x2F-etc-x2F-environment" class="headerlink" title="&#x2F;etc&#x2F;profile 或 &#x2F;etc&#x2F;environment"></a>&#x2F;etc&#x2F;profile 或 &#x2F;etc&#x2F;environment</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 系统级PGPLOT配置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="x2F-etc-x2F-ld-so-conf-d-x2F"><a href="#x2F-etc-x2F-ld-so-conf-d-x2F" class="headerlink" title="&#x2F;etc&#x2F;ld.so.conf.d&#x2F;"></a>&#x2F;etc&#x2F;ld.so.conf.d&#x2F;</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建配置文件</span></span><br><span class="line">sudo <span class="built_in">tee</span> /etc/ld.so.conf.d/pgplot.conf &lt;&lt; <span class="string">EOF</span></span><br><span class="line"><span class="string">/usr/local/pgplot</span></span><br><span class="line"><span class="string">EOF</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新库缓存</span></span><br><span class="line">sudo ldconfig</span><br></pre></td></tr></table></figure>
+
+<h3 id="用户级配置"><a href="#用户级配置" class="headerlink" title="用户级配置"></a>用户级配置</h3><h4 id="创建专用配置文件"><a href="#创建专用配置文件" class="headerlink" title="创建专用配置文件"></a>创建专用配置文件</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建 ~/.pgplotrc 文件</span></span><br><span class="line"><span class="built_in">cat</span> &gt; ~/.pgplotrc &lt;&lt; <span class="string">&#x27;EOF&#x27;</span></span><br><span class="line"><span class="comment"># PGPLOT用户配置文件</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=<span class="variable">$HOME</span>/pgplot</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 自定义设置</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_COLOR_SCHEME=default</span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEFAULT_FONT=1</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 ~/.bashrc 中加载</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;source ~/.pgplotrc&quot;</span> &gt;&gt; ~/.bashrc</span><br></pre></td></tr></table></figure>
+
+<h4 id="使用别名和函数"><a href="#使用别名和函数" class="headerlink" title="使用别名和函数"></a>使用别名和函数</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.bashrc 中添加</span></span><br><span class="line">pgplot-<span class="function"><span class="title">env</span></span>() &#123;</span><br><span class="line">    <span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line">    <span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line">    <span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;PGPLOT environment configured&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">pgplot-<span class="function"><span class="title">check</span></span>() &#123;</span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;PGPLOT_DIR: <span class="variable">$PGPLOT_DIR</span>&quot;</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;PGPLOT_DEV: <span class="variable">$PGPLOT_DEV</span>&quot;</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;LD_LIBRARY_PATH: <span class="variable">$LD_LIBRARY_PATH</span>&quot;</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;Library files:&quot;</span></span><br><span class="line">    <span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span>/lib* 2&gt;/dev/null || <span class="built_in">echo</span> <span class="string">&quot;No library files found&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="环境验证和测试"><a href="#环境验证和测试" class="headerlink" title="环境验证和测试"></a>环境验证和测试</h2><h3 id="基本验证"><a href="#基本验证" class="headerlink" title="基本验证"></a>基本验证</h3><h4 id="检查环境变量"><a href="#检查环境变量" class="headerlink" title="检查环境变量"></a>检查环境变量</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查所有PGPLOT相关变量</span></span><br><span class="line"><span class="built_in">env</span> | grep PGPLOT</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查库路径</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$DYLD_LIBRARY_PATH</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查PGPLOT目录</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$PGPLOT_DIR</span></span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="验证库文件"><a href="#验证库文件" class="headerlink" title="验证库文件"></a>验证库文件</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查库文件是否存在</span></span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span>/libpgplot*</span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span>/libcpgplot*</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查库文件权限</span></span><br><span class="line">file <span class="variable">$PGPLOT_DIR</span>/libpgplot.so</span><br><span class="line">file <span class="variable">$PGPLOT_DIR</span>/libcpgplot.so</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查库文件依赖</span></span><br><span class="line">ldd <span class="variable">$PGPLOT_DIR</span>/libpgplot.so</span><br><span class="line">ldd <span class="variable">$PGPLOT_DIR</span>/libcpgplot.so</span><br></pre></td></tr></table></figure>
+
+<h3 id="功能测试"><a href="#功能测试" class="headerlink" title="功能测试"></a>功能测试</h3><h4 id="编译测试"><a href="#编译测试" class="headerlink" title="编译测试"></a>编译测试</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建测试程序</span></span><br><span class="line"><span class="built_in">cat</span> &gt; test_pgplot.c &lt;&lt; <span class="string">&#x27;EOF&#x27;</span></span><br><span class="line"><span class="comment">#include &lt;cpgplot.h&gt;</span></span><br><span class="line"><span class="comment">#include &lt;stdio.h&gt;</span></span><br><span class="line"></span><br><span class="line">int <span class="function"><span class="title">main</span></span>() &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;PGPLOT header found successfully\n&quot;</span>);</span><br><span class="line">    <span class="built_in">return</span> 0;</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="comment"># 编译测试</span></span><br><span class="line">gcc -o test_pgplot test_pgplot.c -lcpgplot -lpgplot -lX11</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查编译结果</span></span><br><span class="line"><span class="keyword">if</span> [ $? -eq 0 ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;Compilation successful&quot;</span></span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;Compilation failed&quot;</span></span><br><span class="line"><span class="keyword">fi</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="运行时测试"><a href="#运行时测试" class="headerlink" title="运行时测试"></a>运行时测试</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行测试程序</span></span><br><span class="line">./test_pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查库链接</span></span><br><span class="line">ldd ./test_pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查符号解析</span></span><br><span class="line">nm ./test_pgplot | grep cpg</span><br></pre></td></tr></table></figure>
+
+<h2 id="常见问题和解决方案"><a href="#常见问题和解决方案" class="headerlink" title="常见问题和解决方案"></a>常见问题和解决方案</h2><h3 id="1-找不到库文件"><a href="#1-找不到库文件" class="headerlink" title="1. 找不到库文件"></a>1. 找不到库文件</h3><p><strong>错误信息</strong>：</p>
+<figure class="highlight subunit"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">error </span>while loading shared libraries: libpgplot.so: cannot open shared object file</span><br></pre></td></tr></table></figure>
+
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查库文件路径</span></span><br><span class="line">find /usr -name <span class="string">&quot;libpgplot.so&quot;</span> 2&gt;/dev/null</span><br><span class="line">find /usr/local -name <span class="string">&quot;libpgplot.so&quot;</span> 2&gt;/dev/null</span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新库缓存</span></span><br><span class="line">sudo ldconfig</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查环境变量</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$PGPLOT_DIR</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-找不到头文件"><a href="#2-找不到头文件" class="headerlink" title="2. 找不到头文件"></a>2. 找不到头文件</h3><p><strong>错误信息</strong>：</p>
+<figure class="highlight stata"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">fatal <span class="keyword">error</span>: cpgplot.<span class="keyword">h</span>: <span class="keyword">No</span> such <span class="keyword">file</span> or directory</span><br></pre></td></tr></table></figure>
+
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查找头文件</span></span><br><span class="line">find /usr -name <span class="string">&quot;cpgplot.h&quot;</span> 2&gt;/dev/null</span><br><span class="line">find /usr/local -name <span class="string">&quot;cpgplot.h&quot;</span> 2&gt;/dev/null</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装开发包</span></span><br><span class="line">sudo apt-get install libpgplot5-dev  <span class="comment"># Ubuntu/Debian</span></span><br><span class="line">sudo yum install pgplot-devel        <span class="comment"># CentOS/RHEL</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置包含路径</span></span><br><span class="line"><span class="built_in">export</span> C_INCLUDE_PATH=<span class="variable">$C_INCLUDE_PATH</span>:<span class="variable">$PGPLOT_DIR</span>/include</span><br><span class="line"><span class="built_in">export</span> CPP_INCLUDE_PATH=<span class="variable">$CPP_INCLUDE_PATH</span>:<span class="variable">$PGPLOT_DIR</span>/include</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-设备启动失败"><a href="#3-设备启动失败" class="headerlink" title="3. 设备启动失败"></a>3. 设备启动失败</h3><p><strong>错误信息</strong>：</p>
+<figure class="highlight livecodeserver"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Failed <span class="built_in">to</span> <span class="built_in">start</span> PGPLOT device</span><br></pre></td></tr></table></figure>
+
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查设备支持</span></span><br><span class="line"><span class="built_in">ls</span> <span class="variable">$PGPLOT_DIR</span>/drivers/</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查环境变量</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$PGPLOT_DEV</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$DISPLAY</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 测试设备</span></span><br><span class="line">cpgdemo  <span class="comment"># 如果可用</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="4-权限问题"><a href="#4-权限问题" class="headerlink" title="4. 权限问题"></a>4. 权限问题</h3><p><strong>错误信息</strong>：</p>
+<figure class="highlight ebnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attribute">Permission denied</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>解决方案</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查文件权限</span></span><br><span class="line"><span class="built_in">ls</span> -la <span class="variable">$PGPLOT_DIR</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 修复权限</span></span><br><span class="line">sudo <span class="built_in">chmod</span> 755 <span class="variable">$PGPLOT_DIR</span></span><br><span class="line">sudo <span class="built_in">chmod</span> 644 <span class="variable">$PGPLOT_DIR</span>/lib*</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查用户权限</span></span><br><span class="line"><span class="built_in">whoami</span></span><br><span class="line"><span class="built_in">groups</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="性能优化配置"><a href="#性能优化配置" class="headerlink" title="性能优化配置"></a>性能优化配置</h2><h3 id="库路径优化"><a href="#库路径优化" class="headerlink" title="库路径优化"></a>库路径优化</h3><h4 id="优化库搜索顺序"><a href="#优化库搜索顺序" class="headerlink" title="优化库搜索顺序"></a>优化库搜索顺序</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 将最常用的路径放在前面</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=/usr/local/pgplot:/usr/lib:<span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 使用绝对路径</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=/usr/local/pgplot:/usr/lib:/usr/local/lib</span><br></pre></td></tr></table></figure>
+
+<h4 id="缓存优化"><a href="#缓存优化" class="headerlink" title="缓存优化"></a>缓存优化</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 更新库缓存</span></span><br><span class="line">sudo ldconfig</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查缓存状态</span></span><br><span class="line">ldconfig -p | grep pgplot</span><br></pre></td></tr></table></figure>
+
+<h3 id="环境变量优化"><a href="#环境变量优化" class="headerlink" title="环境变量优化"></a>环境变量优化</h3><h4 id="减少环境变量查找"><a href="#减少环境变量查找" class="headerlink" title="减少环境变量查找"></a>减少环境变量查找</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用绝对路径</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 避免相对路径</span></span><br><span class="line"><span class="comment"># export PGPLOT_DIR=../pgplot  # 不推荐</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="批量设置"><a href="#批量设置" class="headerlink" title="批量设置"></a>批量设置</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一次性设置所有变量</span></span><br><span class="line">pgplot-<span class="function"><span class="title">setup</span></span>() &#123;</span><br><span class="line">    <span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line">    <span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br><span class="line">    <span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$PGPLOT_DIR</span>:<span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line">    <span class="built_in">export</span> PGPLOT_FONT=<span class="variable">$PGPLOT_DIR</span>/fonts</span><br><span class="line">    <span class="built_in">export</span> PGPLOT_DRIVER_PATH=<span class="variable">$PGPLOT_DIR</span>/drivers</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="跨平台配置"><a href="#跨平台配置" class="headerlink" title="跨平台配置"></a>跨平台配置</h2><h3 id="Linux配置"><a href="#Linux配置" class="headerlink" title="Linux配置"></a>Linux配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.bashrc 中</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$LD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br></pre></td></tr></table></figure>
+
+<h3 id="macOS配置"><a href="#macOS配置" class="headerlink" title="macOS配置"></a>macOS配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 ~/.zshrc 中</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DIR=/usr/local/pgplot</span><br><span class="line"><span class="built_in">export</span> DYLD_LIBRARY_PATH=<span class="variable">$DYLD_LIBRARY_PATH</span>:<span class="variable">$PGPLOT_DIR</span></span><br><span class="line"><span class="built_in">export</span> PGPLOT_DEV=/XWINDOW</span><br></pre></td></tr></table></figure>
+
+<h3 id="Windows配置"><a href="#Windows配置" class="headerlink" title="Windows配置"></a>Windows配置</h3><figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"># 在系统环境变量中</span><br><span class="line"><span class="built_in">set</span> PGPLOT_DIR=C:\pgplot</span><br><span class="line"><span class="built_in">set</span> <span class="built_in">PATH</span>=<span class="variable">%PATH%</span>;<span class="variable">%PGPLOT_DIR%</span></span><br><span class="line"><span class="built_in">set</span> PGPLOT_DEV=/XWINDOW</span><br></pre></td></tr></table></figure>
+
+<h2 id="最佳实践"><a href="#最佳实践" class="headerlink" title="最佳实践"></a>最佳实践</h2><h3 id="1-配置管理"><a href="#1-配置管理" class="headerlink" title="1. 配置管理"></a>1. 配置管理</h3><ul>
+<li>使用版本控制管理配置文件</li>
+<li>为不同环境创建不同的配置</li>
+<li>定期备份和更新配置</li>
+</ul>
+<h3 id="2-环境隔离"><a href="#2-环境隔离" class="headerlink" title="2. 环境隔离"></a>2. 环境隔离</h3><ul>
+<li>使用虚拟环境隔离依赖</li>
+<li>避免全局环境变量污染</li>
+<li>使用项目特定的配置</li>
+</ul>
+<h3 id="3-错误处理"><a href="#3-错误处理" class="headerlink" title="3. 错误处理"></a>3. 错误处理</h3><ul>
+<li>在脚本中检查环境变量</li>
+<li>提供清晰的错误信息</li>
+<li>实现自动修复机制</li>
+</ul>
+<h3 id="4-文档化"><a href="#4-文档化" class="headerlink" title="4. 文档化"></a>4. 文档化</h3><ul>
+<li>记录所有环境变量设置</li>
+<li>说明配置的目的和影响</li>
+<li>提供配置示例和模板</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>正确的环境配置是PGPLOT成功运行的基础。通过合理设置环境变量、配置库路径，并遵循最佳实践，您可以确保PGPLOT在各种环境下都能正常工作。</p>
+<h3 id="关键要点"><a href="#关键要点" class="headerlink" title="关键要点"></a>关键要点</h3><ol>
+<li><strong>必需变量</strong>：<code>PGPLOT_DIR</code> 和 <code>LD_LIBRARY_PATH</code> 是必需的</li>
+<li><strong>推荐变量</strong>：<code>PGPLOT_DEV</code> 可以简化设备选择</li>
+<li><strong>系统差异</strong>：不同操作系统需要不同的配置方法</li>
+<li><strong>验证测试</strong>：配置完成后要进行编译和运行测试</li>
+<li><strong>问题诊断</strong>：掌握常见问题的诊断和解决方法</li>
+</ol>
+<h3 id="配置检查清单"><a href="#配置检查清单" class="headerlink" title="配置检查清单"></a>配置检查清单</h3><ul>
+<li><input disabled type="checkbox"> 设置 <code>PGPLOT_DIR</code> 环境变量</li>
+<li><input disabled type="checkbox"> 配置 <code>LD_LIBRARY_PATH</code> 或 <code>DYLD_LIBRARY_PATH</code></li>
+<li><input disabled type="checkbox"> 设置 <code>PGPLOT_DEV</code> 默认设备</li>
+<li><input disabled type="checkbox"> 验证库文件和头文件路径</li>
+<li><input disabled type="checkbox"> 测试编译和运行</li>
+<li><input disabled type="checkbox"> 检查设备支持</li>
+<li><input disabled type="checkbox"> 配置字体和驱动路径（可选）</li>
+</ul>
+<p>通过系统性的环境配置，您将能够充分利用PGPLOT的强大功能，创建出高质量的科学图表和可视化应用。</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>处无为之事，行不言之教；作而弗始，生而弗有，为而弗恃，功成不居!</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/images/wechatpay.JPG" alt="郭大侠 微信支付">
+        <p>微信支付</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/images/alipay.JPG" alt="郭大侠 支付宝">
+        <p>支付宝</p>
+      </div>
+
+  </div>
+</div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/pgplot/" rel="tag"># pgplot</a>
+              <a href="/tags/setup/" rel="tag"># setup</a>
+              <a href="/tags/configuration/" rel="tag"># configuration</a>
+              <a href="/tags/environment/" rel="tag"># environment</a>
+              <a href="/tags/variables/" rel="tag"># variables</a>
+              <a href="/tags/system/" rel="tag"># system</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2011/06/11/pgplot-2-0-simple-use-of-pgplot/" rel="prev" title="PGPLOT的简单使用">
+      <i class="fa fa-chevron-left"></i> PGPLOT的简单使用
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/2011/06/11/pgplot-1-4-device/" rel="next" title="PGPLOT设备系统详解">
+      PGPLOT设备系统详解 <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-valine">valine</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments">
+    <div id="disqus_thread">
+      <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+    </div>
+  </div>
+  
+            </div>
+            <div class="tab-pane valine" id="comment-valine">
+              <div class="comments" id="valine-comments"></div>
+            </div>
+        </div>
+      </div>
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#PGPLOT%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3"><span class="nav-number">1.</span> <span class="nav-text">PGPLOT环境配置详解</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E6%A6%82%E8%BF%B0"><span class="nav-number">1.1.</span> <span class="nav-text">环境变量概述</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="nav-number">1.1.1.</span> <span class="nav-text">核心环境变量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%BB%9F%E7%89%B9%E5%AE%9A%E5%8F%98%E9%87%8F"><span class="nav-number">1.1.2.</span> <span class="nav-text">系统特定变量</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AF%A6%E7%BB%86%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E"><span class="nav-number">1.2.</span> <span class="nav-text">详细配置说明</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-PGPLOT-DIR"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. PGPLOT_DIR</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-PGPLOT-DEV"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. PGPLOT_DEV</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-LD-LIBRARY-PATH"><span class="nav-number">1.2.3.</span> <span class="nav-text">3. LD_LIBRARY_PATH</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Linux%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.2.3.1.</span> <span class="nav-text">Linux系统</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#macOS%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.2.3.2.</span> <span class="nav-text">macOS系统</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Windows%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.2.3.3.</span> <span class="nav-text">Windows系统</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="nav-number">1.3.</span> <span class="nav-text">完整配置示例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AE"><span class="nav-number">1.3.1.</span> <span class="nav-text">基础配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9C%A8-x2F-bashrc-%E4%B8%AD%E7%9A%84%E9%85%8D%E7%BD%AE"><span class="nav-number">1.3.1.1.</span> <span class="nav-text">在 ~&#x2F;.bashrc 中的配置</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9C%A8-x2F-zshrc-%E4%B8%AD%E7%9A%84%E9%85%8D%E7%BD%AE"><span class="nav-number">1.3.1.2.</span> <span class="nav-text">在 ~&#x2F;.zshrc 中的配置</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E7%BA%A7%E9%85%8D%E7%BD%AE"><span class="nav-number">1.3.2.</span> <span class="nav-text">高级配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%A4%9A%E7%89%88%E6%9C%ACPGPLOT%E6%94%AF%E6%8C%81"><span class="nav-number">1.3.2.1.</span> <span class="nav-text">多版本PGPLOT支持</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"><span class="nav-number">1.3.2.2.</span> <span class="nav-text">开发环境配置</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86"><span class="nav-number">1.4.</span> <span class="nav-text">配置文件管理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%BB%9F%E7%BA%A7%E9%85%8D%E7%BD%AE"><span class="nav-number">1.4.1.</span> <span class="nav-text">系统级配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#x2F-etc-x2F-profile-%E6%88%96-x2F-etc-x2F-environment"><span class="nav-number">1.4.1.1.</span> <span class="nav-text">&#x2F;etc&#x2F;profile 或 &#x2F;etc&#x2F;environment</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#x2F-etc-x2F-ld-so-conf-d-x2F"><span class="nav-number">1.4.1.2.</span> <span class="nav-text">&#x2F;etc&#x2F;ld.so.conf.d&#x2F;</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E6%88%B7%E7%BA%A7%E9%85%8D%E7%BD%AE"><span class="nav-number">1.4.2.</span> <span class="nav-text">用户级配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E4%B8%93%E7%94%A8%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">1.4.2.1.</span> <span class="nav-text">创建专用配置文件</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E5%88%AB%E5%90%8D%E5%92%8C%E5%87%BD%E6%95%B0"><span class="nav-number">1.4.2.2.</span> <span class="nav-text">使用别名和函数</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83%E9%AA%8C%E8%AF%81%E5%92%8C%E6%B5%8B%E8%AF%95"><span class="nav-number">1.5.</span> <span class="nav-text">环境验证和测试</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E9%AA%8C%E8%AF%81"><span class="nav-number">1.5.1.</span> <span class="nav-text">基本验证</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="nav-number">1.5.1.1.</span> <span class="nav-text">检查环境变量</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E5%BA%93%E6%96%87%E4%BB%B6"><span class="nav-number">1.5.1.2.</span> <span class="nav-text">验证库文件</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"><span class="nav-number">1.5.2.</span> <span class="nav-text">功能测试</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BC%96%E8%AF%91%E6%B5%8B%E8%AF%95"><span class="nav-number">1.5.2.1.</span> <span class="nav-text">编译测试</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%90%E8%A1%8C%E6%97%B6%E6%B5%8B%E8%AF%95"><span class="nav-number">1.5.2.2.</span> <span class="nav-text">运行时测试</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%92%8C%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="nav-number">1.6.</span> <span class="nav-text">常见问题和解决方案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%89%BE%E4%B8%8D%E5%88%B0%E5%BA%93%E6%96%87%E4%BB%B6"><span class="nav-number">1.6.1.</span> <span class="nav-text">1. 找不到库文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%89%BE%E4%B8%8D%E5%88%B0%E5%A4%B4%E6%96%87%E4%BB%B6"><span class="nav-number">1.6.2.</span> <span class="nav-text">2. 找不到头文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%AE%BE%E5%A4%87%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5"><span class="nav-number">1.6.3.</span> <span class="nav-text">3. 设备启动失败</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%9D%83%E9%99%90%E9%97%AE%E9%A2%98"><span class="nav-number">1.6.4.</span> <span class="nav-text">4. 权限问题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E9%85%8D%E7%BD%AE"><span class="nav-number">1.7.</span> <span class="nav-text">性能优化配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BA%93%E8%B7%AF%E5%BE%84%E4%BC%98%E5%8C%96"><span class="nav-number">1.7.1.</span> <span class="nav-text">库路径优化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BC%98%E5%8C%96%E5%BA%93%E6%90%9C%E7%B4%A2%E9%A1%BA%E5%BA%8F"><span class="nav-number">1.7.1.1.</span> <span class="nav-text">优化库搜索顺序</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BC%93%E5%AD%98%E4%BC%98%E5%8C%96"><span class="nav-number">1.7.1.2.</span> <span class="nav-text">缓存优化</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%BC%98%E5%8C%96"><span class="nav-number">1.7.2.</span> <span class="nav-text">环境变量优化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%87%8F%E5%B0%91%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E6%9F%A5%E6%89%BE"><span class="nav-number">1.7.2.1.</span> <span class="nav-text">减少环境变量查找</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%89%B9%E9%87%8F%E8%AE%BE%E7%BD%AE"><span class="nav-number">1.7.2.2.</span> <span class="nav-text">批量设置</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%85%8D%E7%BD%AE"><span class="nav-number">1.8.</span> <span class="nav-text">跨平台配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Linux%E9%85%8D%E7%BD%AE"><span class="nav-number">1.8.1.</span> <span class="nav-text">Linux配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#macOS%E9%85%8D%E7%BD%AE"><span class="nav-number">1.8.2.</span> <span class="nav-text">macOS配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Windows%E9%85%8D%E7%BD%AE"><span class="nav-number">1.8.3.</span> <span class="nav-text">Windows配置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="nav-number">1.9.</span> <span class="nav-text">最佳实践</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86"><span class="nav-number">1.9.1.</span> <span class="nav-text">1. 配置管理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB"><span class="nav-number">1.9.2.</span> <span class="nav-text">2. 环境隔离</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86"><span class="nav-number">1.9.3.</span> <span class="nav-text">3. 错误处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%96%87%E6%A1%A3%E5%8C%96"><span class="nav-number">1.9.4.</span> <span class="nav-text">4. 文档化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">1.10.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E8%A6%81%E7%82%B9"><span class="nav-number">1.10.1.</span> <span class="nav-text">关键要点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="nav-number">1.10.2.</span> <span class="nav-text">配置检查清单</span></a></li></ol></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">郭大侠</p>
+  <div class="site-description" itemprop="description">郭大侠的博客</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">998</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">179</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">1447</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+
+  <div class="links-of-blogroll motion-element">
+    <div class="links-of-blogroll-title"><i class="fa fa-link fa-fw"></i>
+      友情链接
+    </div>
+    <ul class="links-of-blogroll-list">
+        <li class="links-of-blogroll-item">
+          <a href="http://macshuo.com/" title="http:&#x2F;&#x2F;macshuo.com&#x2F;" rel="noopener" target="_blank">MacTalk</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://huhuidong.wordpress.com/" title="https:&#x2F;&#x2F;huhuidong.wordpress.com&#x2F;" rel="noopener" target="_blank">小胡</a>
+        </li>
+    </ul>
+  </div>
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2007 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">郭大侠</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+      <span class="post-meta-item-text">站点总字数：</span>
+    <span title="站点总字数">1.6m</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">24:55</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+<div class="busuanzi-count">
+  <script async src="/js/busuanzi-lite.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv">...</span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv">...</span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<script>
+  function loadCount() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://shaoguangleo.disqus.com/count.js';
+    s.id = 'dsq-count-scr';
+    (d.head || d.body).appendChild(s);
+  }
+  // defer loading until the whole page loading is completed
+  window.addEventListener('load', loadCount, false);
+</script>
+<script>
+  var disqus_config = function() {
+    this.page.url = "http://shaoguangleo.github.io/2011/06/11/pgplot-1-5-enviroment/";
+    this.page.identifier = "2011/06/11/pgplot-1-5-enviroment/";
+    this.page.title = "PGPLOT环境配置详解";
+    };
+  NexT.utils.loadComments(document.querySelector('#disqus_thread'), () => {
+    if (window.DISQUS) {
+      DISQUS.reset({
+        reload: true,
+        config: disqus_config
+      });
+    } else {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://shaoguangleo.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', '' + +new Date());
+      (d.head || d.body).appendChild(s);
+    }
+  });
+</script>
+
+
+<script>
+NexT.utils.loadComments(document.querySelector('#valine-comments'), () => {
+  NexT.utils.getScript('//unpkg.com/valine/dist/Valine.min.js', () => {
+    var GUEST = ['nick', 'mail', 'link'];
+    var guest = 'nick,mail,link';
+    guest = guest.split(',').filter(item => {
+      return GUEST.includes(item);
+    });
+    new Valine({
+      el         : '#valine-comments',
+      verify     : false,
+      notify     : true,
+      appId      : 'vIjrLnlboDVaaseO2yYcVSQF-gzGzoHsz',
+      appKey     : 'NTHrGJp71GzEGvNUEUFumVcR',
+      placeholder: "路过，即是缘分...",
+      avatar     : 'mm',
+      meta       : guest,
+      pageSize   : '10' || 10,
+      visitor    : false,
+      lang       : '' || 'zh-cn',
+      path       : location.pathname,
+      recordIP   : false,
+      serverURLs : ''
+    });
+  }, window.Valine);
+});
+</script>
+
+</body>
+</html>
