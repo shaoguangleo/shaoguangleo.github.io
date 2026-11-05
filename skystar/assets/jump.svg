@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="300" viewBox="0 0 280 300" role="img" aria-labelledby="pip-title pip-desc">
+  <title id="pip-title">Pip, the jumping robot</title>
+  <desc id="pip-desc">A cheerful lavender robot with star antennae, raised arms, and long spring legs.</desc>
+  <g id="character" stroke="#30275B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m84 139-23-8-17-27m155 34 22-8 16-31" fill="none" stroke-width="13"/>
+    <path d="M42 104 32 92m11 9 1-17m192 15 12-11m-12 9-2-17" fill="none" stroke="#7A60BA" stroke-width="8"/>
+    <circle cx="43" cy="105" r="10" fill="#B9A2E9" stroke-width="5"/>
+    <circle cx="237" cy="99" r="10" fill="#B9A2E9" stroke-width="5"/>
+    <path d="M108 190v13m64-13v13" fill="none"/>
+    <path d="m103 204 23 11-25 11 23 11-25 11m67-44 23 11-25 11 23 11-25 11" fill="none" stroke="#7A60BA" stroke-width="8"/>
+    <path d="m103 247-1 11m64-11 1 11" fill="none"/>
+    <path d="M101 254c-15 0-28 8-30 19h52v-12c-7-4-14-7-22-7Zm66 0c15 0 28 8 30 19h-52v-12c7-4 14-7 22-7Z" fill="#B9A2E9" stroke-width="6"/>
+    <path d="M91 116h98l13 52c3 14-8 27-22 27h-79c-14 0-25-13-22-27Z" fill="#B9A2E9"/>
+    <path d="M89 138h102" fill="none" stroke="#D9CCF5" stroke-width="8"/>
+    <circle cx="140" cy="164" r="17" fill="#FFF8ED" stroke-width="5"/>
+    <path d="m131 166 9-10 9 10" fill="none" stroke="#7A60BA" stroke-width="5"/>
+    <path d="m107 44-10-17m76 17 10-17" fill="none" stroke-width="5"/>
+    <path d="m94 15 4 8 9 1-7 6 1 9-8-5-8 4 2-9-6-6 9-1Z" fill="#FFD773" stroke-width="4"/>
+    <circle cx="185" cy="23" r="10" fill="#FF9F88" stroke-width="5"/>
+    <rect x="73" y="41" width="134" height="92" rx="30" fill="#C4AEED"/>
+    <rect x="85" y="56" width="110" height="61" rx="22" fill="#FFF8ED" stroke-width="5"/>
+    <path d="M102 81q9-14 17 0m43 0q9-14 17 0" fill="none" stroke-width="6"/>
+    <path d="M127 92q14 18 28 0" fill="#FF9F88" stroke-width="5"/>
+    <path d="M99 97h9m66 0h9" stroke="#D4B2DE" stroke-width="5"/>
+    <path d="M73 79h-9m143 0h9" fill="none" stroke-width="10"/>
+    <path d="m37 210 3-14m-14 7 14-7m190 17-3-14m14 7-14-7" fill="none" stroke="#B9A2E9" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <meta name="description" content="和机器人 Pip 一起选队友：听一听、选一选，试着说出 I can…，开启一次轻松的英语小探险。">
+    <title>机器人选队友 · Sky & Star</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/jump.svg">
+    <link rel="stylesheet" href="./src/styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">跳到学习内容</a>
+    <div class="app-shell">
+      <header class="site-header">
+        <a href="./" class="brand" aria-label="Sky & Star 首页">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span><strong>Sky <em>&</em> Star</strong><small>ENGLISH EXPLORERS</small></span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="slow-toggle" class="icon-button" aria-pressed="false" title="切换慢速播放">1× <span>语速</span></button>
+          <button type="button" id="sound-toggle" class="icon-button" aria-pressed="false">♫ <span>声音开</span></button>
+          <button type="button" id="parent-open" class="parent-button">家长观察 <span aria-hidden="true">↗</span></button>
+        </div>
+      </header>
+      <div id="storage-warning" class="system-note" role="status" hidden>当前浏览器暂时无法保存。仍可继续试玩，离开页面前请导出观察记录。</div>
+      <main id="main" tabindex="-1"></main>
+      <footer class="site-footer"><span><span class="tiny-star" aria-hidden="true">✦</span> 每一次尝试，都是一次小探险。</span><span>机器人选队友 · 体验课 01</span></footer>
+    </div>
+    <div id="audio-status" class="audio-status" role="status" aria-live="polite" hidden></div>
+    <dialog id="parent-dialog" aria-labelledby="parent-title">
+      <div class="dialog-heading"><div><span class="eyebrow">FOR PARENTS</span><h2 id="parent-title">把真实的体验记下来</h2></div><button type="button" id="parent-close" class="close-button" aria-label="关闭家长观察">×</button></div>
+      <div id="parent-content"></div>
+    </dialog>
+    <noscript><p class="noscript">这节互动样课需要启用 JavaScript。请在浏览器设置中启用后刷新。</p></noscript>
+  </body>
+</html>

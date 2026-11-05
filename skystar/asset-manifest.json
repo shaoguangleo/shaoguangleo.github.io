@@ -1,0 +1,95 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 878,
+      "git_blob_sha1": "04f1a1d3137e603a7fe0a7891167b273383f3b2b",
+      "sha256": "877eec66de285df5cc6b7285ed7b1ad37703097fb32066db9bae5438f5cae537"
+    },
+    "VOICE-LICENSE.md": {
+      "bytes": 6951,
+      "git_blob_sha1": "ca622a82bb95267c6642dab4fcdf03e55634117b",
+      "sha256": "8669bb0f12dee33c2565e95a399a2819ed731f4d700d40b0b0ef2d3b5531d2aa"
+    },
+    "assets/audio/can-you-jump.wav": {
+      "bytes": 141472,
+      "git_blob_sha1": "8dc64dbcbdcd7eb9c937d3bbed9e38c9297b338a",
+      "sha256": "56234158dd4747d3f06d53c704f13df2a0a625d39bad680ed4686648c96a436a"
+    },
+    "assets/audio/great.wav": {
+      "bytes": 138912,
+      "git_blob_sha1": "0b39ddbb8c894fe058e64597dd704de305f8e6de",
+      "sha256": "5a54be41d26f21d6f764146d88b9ce1a649e0a42de6c7079950543fa98cac15b"
+    },
+    "assets/audio/hello.wav": {
+      "bytes": 209568,
+      "git_blob_sha1": "d22531615d13b949bad6ee8428a5253b001b3131",
+      "sha256": "ef490256971aa5595b0a3ac27c6976eaf4d801b7305e73f13bea751fec67a764"
+    },
+    "assets/audio/jump.wav": {
+      "bytes": 61088,
+      "git_blob_sha1": "fe8b704b34cf48426038dc9c2de749b76c77c68f",
+      "sha256": "149f4d2ed32a81cb7a7e816101e7ed987b8b436c8503f94a1b47d4b1af0d83a3"
+    },
+    "assets/audio/mission.wav": {
+      "bytes": 175264,
+      "git_blob_sha1": "71f39b9d1638d171ef3ba4af6ba6a503961e1107",
+      "sha256": "745a0afb3c69158bd6833f8ab9eb321851360fa98a263cb174612e69e20c0333"
+    },
+    "assets/audio/run.wav": {
+      "bytes": 60064,
+      "git_blob_sha1": "72a48d5c13f5736c52b71d90099da54667ebb531",
+      "sha256": "8422a0bf2362a586a4359e6641db68eb98cc6729e5825c38633f8c99df1bda03"
+    },
+    "assets/audio/swim.wav": {
+      "bytes": 73376,
+      "git_blob_sha1": "bfbe5c9039556117b08d52a976c60ddfa29cf942",
+      "sha256": "4452a7228c17bc029c9174fbdca7d5f50e26c177574564155100aa537a7b6a95"
+    },
+    "assets/audio/your-turn.wav": {
+      "bytes": 122528,
+      "git_blob_sha1": "4f6535c423d0afdfd915290117a9992dffc62cc0",
+      "sha256": "cfc71ffcb9e9851cfe74377fe24d560c7258f5e7aebeddd30830a8cd5ba5435e"
+    },
+    "assets/jump.svg": {
+      "bytes": 2210,
+      "git_blob_sha1": "cf68ba982981f4d8910d714a1188b752011c50cb",
+      "sha256": "b54d24f014c481deadc81aa8c3a366e15d1e69a13d9ba681f70f676732d360b6"
+    },
+    "assets/run.svg": {
+      "bytes": 2352,
+      "git_blob_sha1": "dd98ad3413d1a0f905b85797d00aee57619a6ec9",
+      "sha256": "e7bfb6a1535241c8c2663c7c9122a0926df8a459fd970f156242235bc5fba2ac"
+    },
+    "assets/swim.svg": {
+      "bytes": 2392,
+      "git_blob_sha1": "6e25f36d9e9f8749f2fd0643872530706b5dc543",
+      "sha256": "e446de6b3dc1cc20dc5b03add003c16b7451127d8bc3be0d4f83932b2eee186d"
+    },
+    "index.html": {
+      "bytes": 2482,
+      "git_blob_sha1": "21583c14a8c2a8abfe6129b5a9b45c27cd89b5f0",
+      "sha256": "2ca260d6842e35165d4955d06d415d7309165778ee272d7ef08aeb7ccdbcc46c"
+    },
+    "src/app.js": {
+      "bytes": 30883,
+      "git_blob_sha1": "99bcdc72bc0042ed0a008e07196cecde1aea8777",
+      "sha256": "1a386aa979512c2140154b6054608df4902b5428bfc0522e99560806aa9f1e5e"
+    },
+    "src/lesson.js": {
+      "bytes": 6760,
+      "git_blob_sha1": "236914a9396c8a972ec0bd1391c5306b3ef9734e",
+      "sha256": "9d24180fc38816ef13651c3abeeb2f1e2cbd450713cefc9ffa7e8c4ec9417a8d"
+    },
+    "src/storage.js": {
+      "bytes": 4650,
+      "git_blob_sha1": "4fdc67e16c1126ed67aa18077061be4becf48c11",
+      "sha256": "800f2b2fdc426de28c0b9386e242ee09dcdf7a83f2b8c05f2655208079363988"
+    },
+    "src/styles.css": {
+      "bytes": 26021,
+      "git_blob_sha1": "ec61c928c6caa60c7244c26831de25b19c1a9587",
+      "sha256": "44858a66ad11d9773df9e541bdbb2cef6cecaa39d143d773663a2699363a6d11"
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="300" viewBox="0 0 280 300" role="img" aria-labelledby="dash-title dash-desc">
+  <title id="dash-title">Dash, the running robot</title>
+  <desc id="dash-desc">A happy coral robot leaning into a run on two large indigo wheels.</desc>
+  <g id="character" stroke="#30275B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#C6B8EC" stroke-width="6">
+      <path d="M24 154h26M13 179h30M27 204h23"/>
+    </g>
+    <path d="m115 198-18 32m78-33 15 34" fill="none"/>
+    <circle cx="92" cy="246" r="29" fill="#30275B"/>
+    <circle cx="92" cy="246" r="15" fill="#FFBA9D" stroke="#FFF8ED" stroke-width="5"/>
+    <path d="m86 247 9-4" fill="none" stroke="#30275B" stroke-width="5"/>
+    <circle cx="193" cy="246" r="29" fill="#30275B"/>
+    <circle cx="193" cy="246" r="15" fill="#FFBA9D" stroke="#FFF8ED" stroke-width="5"/>
+    <path d="m189 241 8 9" fill="none" stroke="#30275B" stroke-width="5"/>
+    <path d="M80 138 60 155 75 174" fill="none" stroke-width="14"/>
+    <path d="m206 137 22 19 23-16" fill="none" stroke-width="14"/>
+    <circle cx="75" cy="176" r="10" fill="#FF8069" stroke-width="5"/>
+    <circle cx="252" cy="139" r="10" fill="#FF8069" stroke-width="5"/>
+    <path d="M100 121h89c14 0 26 12 23 26l-8 45c-2 13-13 22-26 22h-64c-15 0-26-12-26-27v-49c0-9 4-16 12-16Z" fill="#FF8069"/>
+    <path d="m151 149-16 25h17l-7 23 29-31h-20l9-17Z" fill="#FFF4CC" stroke="none"/>
+    <path d="M145 37V22" fill="none"/>
+    <circle cx="145" cy="18" r="9" fill="#66D5BB" stroke-width="5"/>
+    <path d="M93 47c8-8 18-11 35-11h42c22 0 38 14 38 35v37c0 15-11 26-26 26h-71c-19 0-31-12-31-29V75c0-11 4-20 13-28Z" fill="#FF9F88"/>
+    <rect x="92" y="57" width="105" height="61" rx="23" fill="#FFF8ED" stroke-width="5"/>
+    <path d="M106 83c0-7 2-10 5-10s5 3 5 10M169 83c0-7 2-10 5-10s5 3 5 10" fill="none" stroke-width="7"/>
+    <path d="M129 92q15 15 29-1" fill="none" stroke-width="5"/>
+    <path d="M99 99h10m70 0h8" stroke="#FF9F88" stroke-width="5"/>
+    <path d="m212 65 11 3m-150 8-9 2" fill="none" stroke-width="9"/>
+    <circle cx="115" cy="137" r="3" fill="#FFF8ED" stroke="none"/>
+    <circle cx="191" cy="137" r="3" fill="#FFF8ED" stroke="none"/>
+    <path d="m235 48 2 10m-7-5 12 1" fill="none" stroke="#66C6AE" stroke-width="4"/>
+  </g>
+</svg>
