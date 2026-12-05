@@ -1,0 +1,30 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 411,
+      "git_blob_sha1": "9217f106e331919221f02c43458382a5677cb993",
+      "sha256": "1ce5a5263ae263461765d6d45df1bf0815ce2fc5b5b9ca523de142f8d88303d3"
+    },
+    "app.js": {
+      "bytes": 17127,
+      "git_blob_sha1": "4e6d32babf6899cd525b7b9d6445f75da5eadd41",
+      "sha256": "c5c99c71d7e5ffffc4ef3916aa3c4187df8b359edcf488e02798de7b499ac9f4"
+    },
+    "astrotime.js": {
+      "bytes": 19428,
+      "git_blob_sha1": "4c976c0241214333fb70ea79199ae47aae4036d5",
+      "sha256": "d9b053ae37f2697d3d3ae94bbe757ba909fcf8aa10aff0b87f251c15d54ba876"
+    },
+    "index.html": {
+      "bytes": 11688,
+      "git_blob_sha1": "bab7fed8caebf6b497ef624702483c9ddba0f26d",
+      "sha256": "402e9d2c10f080b534cd829dd6f3905471715316839c9f4a33117ef2fb6b3c84"
+    },
+    "style.css": {
+      "bytes": 5785,
+      "git_blob_sha1": "1210fe1a75ea2060a3f390cbc0778120b68e9259",
+      "sha256": "5dfe28284a14aae90c87351ba9a419aaaf1a0274ab625f4b325687a5fda9dbd1"
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstroTime · 天文时间换算</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="mast">
+      <div>
+        <p class="kicker">SHAO · AstroTime</p>
+        <h1>天文时间换算</h1>
+        <p class="lede">公历、简化儒略日（MJD）、儒略日（JD）、年积日和时分秒。算法不含闰秒。直接用浏览器打开本页即可使用。</p>
+      </div>
+      <div class="clock" aria-live="polite">
+        <div class="label">UTC</div>
+        <strong id="live-utc">--</strong>
+        <span id="live-mjd">MJD --</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="换算功能">
+      <button type="button" role="tab" id="tab-datetime" aria-controls="panel-datetime" aria-selected="true">日期时间</button>
+      <button type="button" role="tab" id="tab-doy" aria-controls="panel-doy" aria-selected="false">年积日</button>
+      <button type="button" role="tab" id="tab-hms" aria-controls="panel-hms" aria-selected="false">时分秒</button>
+      <button type="button" role="tab" id="tab-now" aria-controls="panel-now" aria-selected="false">当前时间</button>
+      <button type="button" role="tab" id="tab-lsmjd" aria-controls="panel-lsmjd" aria-selected="false">LSMJD</button>
+      <button type="button" role="tab" id="tab-advanced" aria-controls="panel-advanced" aria-selected="false">高级换算</button>
+      <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false">关于</button>
+    </nav>
+
+    <section class="panel active" id="panel-datetime" role="tabpanel" aria-labelledby="tab-datetime">
+      <div class="card">
+        <div class="fields">
+          <label for="dt-date">公历日期</label>
+          <input id="dt-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD，例如 2000-01-01" autocomplete="off">
+          <label for="dt-time">时刻</label>
+          <input id="dt-time" type="text" inputmode="decimal" placeholder="HH:MM:SS，例如 12:00:00" autocomplete="off">
+          <label for="dt-mjd">MJD</label>
+          <input id="dt-mjd" type="text" inputmode="decimal" placeholder="例如 51544.5" autocomplete="off">
+          <label for="dt-jd">JD</label>
+          <input id="dt-jd" type="text" inputmode="decimal" placeholder="例如 2460331.0" autocomplete="off">
+          <label for="dt-ts">1950 秒</label>
+          <input id="dt-ts" type="text" inputmode="decimal" placeholder="自 1950-01-01 起的秒数" autocomplete="off">
+        </div>
+        <p class="hint">填写一组来源后点换算。日期与时刻需同时填写。1950 秒对应库函数 mjd2ts / ts2mjd，不是 Unix 时间戳。</p>
+        <div class="examples">
+          <button type="button" data-fill="epoch">J2000 正午</button>
+          <button type="button" data-fill="today">填入当前 UTC</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="dt-convert">换算</button>
+          <button type="button" class="ghost" id="dt-clear">清空</button>
+        </div>
+        <div id="dt-error"></div>
+        <div class="result" id="dt-result"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-doy" role="tabpanel" aria-labelledby="tab-doy" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2>年积日 → 公历</h2>
+          <div class="fields">
+            <label for="doy-year">年份</label>
+            <input id="doy-year" type="text" inputmode="numeric" placeholder="2024">
+            <label for="doy-day">年积日</label>
+            <input id="doy-day" type="text" inputmode="decimal" placeholder="1 – 366，可带小数">
+          </div>
+          <div class="actions"><button type="button" id="doy-to-date">换算</button></div>
+          <div id="doy-error-a"></div>
+          <div class="result" id="doy-result-a"></div>
+        </div>
+        <div class="card">
+          <h2>公历 → 年积日</h2>
+          <div class="fields">
+            <label for="ymd-year">年份</label>
+            <input id="ymd-year" type="text" inputmode="numeric" placeholder="2024">
+            <label for="ymd-month">月</label>
+            <input id="ymd-month" type="text" inputmode="numeric" placeholder="1 – 12">
+            <label for="ymd-day">日</label>
+            <input id="ymd-day" type="text" inputmode="numeric" placeholder="1 – 31">
+          </div>
+          <div class="actions"><button type="button" id="date-to-doy">换算</button></div>
+          <div id="doy-error-b"></div>
+          <div class="result" id="doy-result-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-hms" role="tabpanel" aria-labelledby="tab-hms" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2>总秒数 → 时分秒</h2>
+          <div class="fields">
+            <label for="hms-sec">总秒数</label>
+            <input id="hms-sec" type="text" inputmode="numeric" placeholder="整数秒，例如 3661">
+          </div>
+          <div class="actions"><button type="button" id="sec-to-hms">换算</button></div>
+          <div id="hms-error-a"></div>
+          <div class="result" id="hms-result-a"></div>
+        </div>
+        <div class="card">
+          <h2>时分秒 → 总秒数</h2>
+          <div class="fields">
+            <label for="hms-h">时</label>
+            <input id="hms-h" type="text" inputmode="numeric" placeholder="0">
+            <label for="hms-m">分</label>
+            <input id="hms-m" type="text" inputmode="numeric" placeholder="0">
+            <label for="hms-s">秒</label>
+            <input id="hms-s" type="text" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="actions"><button type="button" id="hms-to-sec">换算</button></div>
+          <div id="hms-error-b"></div>
+          <div class="result" id="hms-result-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-now" role="tabpanel" aria-labelledby="tab-now" hidden>
+      <div class="now-grid">
+        <article class="card">
+          <h2>协调世界时 UTC</h2>
+          <div class="big-time" id="now-utc">--</div>
+          <div class="result" id="now-utc-result"></div>
+        </article>
+        <article class="card">
+          <h2>本地时间</h2>
+          <div class="big-time" id="now-local">--</div>
+          <div class="result" id="now-local-result"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-lsmjd" role="tabpanel" aria-labelledby="tab-lsmjd" hidden>
+      <div class="card">
+        <div class="fields">
+          <label for="lsmjd-year">起始年份</label>
+          <input id="lsmjd-year" type="text" inputmode="numeric" placeholder="1900 – 2100，例如 2024" value="2024">
+        </div>
+        <p class="hint">列出该年及随后 9 年、每月 1 日 0 时的 MJD 整数。</p>
+        <div class="actions"><button type="button" id="lsmjd-go">生成</button></div>
+        <div id="lsmjd-error"></div>
+        <div class="result" id="lsmjd-result"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
+      <div class="card">
+        <div class="subtabs" role="tablist">
+          <button type="button" id="sub-cal" aria-selected="true">cal2mjd</button>
+          <button type="button" id="sub-jd" aria-selected="false">ymd2jd</button>
+          <button type="button" id="sub-gre" aria-selected="false">gre2mjd</button>
+          <button type="button" id="sub-days" aria-selected="false">caldays</button>
+        </div>
+
+        <div class="subpage active" id="page-cal">
+          <div class="fields">
+            <label for="c-y">年</label><input id="c-y" type="text" value="2000">
+            <label for="c-m">月</label><input id="c-m" type="text" value="1">
+            <label for="c-d">日</label><input id="c-d" type="text" value="1">
+            <label for="c-h">时</label><input id="c-h" type="text" value="0">
+            <label for="c-min">分</label><input id="c-min" type="text" value="0">
+            <label for="c-s">秒</label><input id="c-s" type="text" value="0">
+          </div>
+          <div class="actions"><button type="button" id="cal-go">计算</button></div>
+        </div>
+
+        <div class="subpage" id="page-jd">
+          <div class="fields">
+            <label for="j-y">年</label><input id="j-y" type="text" value="2000">
+            <label for="j-m">月</label><input id="j-m" type="text" value="1">
+            <label for="j-d">日</label><input id="j-d" type="text" value="1">
+          </div>
+          <p class="hint">对应 ymd2jd：月日在 3 月之前会先改写成年和月，结果是该公式的儒略日。</p>
+          <div class="actions"><button type="button" id="jd-go">计算</button></div>
+        </div>
+
+        <div class="subpage" id="page-gre">
+          <div class="fields">
+            <label for="gre-s">日期串</label>
+            <input id="gre-s" type="text" placeholder="85may03、2000jan15、85f1" autocomplete="off">
+          </div>
+          <p class="hint">年份可写两位：00–49 视为 2000–2049，50–99 视为 1950–1999。月份可缩写，但不能有歧义，例如 ma 同时像 march 和 may。</p>
+          <div class="examples">
+            <button type="button" data-gre="85may03">85may03</button>
+            <button type="button" data-gre="2000may03">2000may03</button>
+            <button type="button" data-gre="85f1">85f1</button>
+          </div>
+          <div class="actions"><button type="button" id="gre-go">计算</button></div>
+        </div>
+
+        <div class="subpage" id="page-days">
+          <div class="fields">
+            <label for="d-y">年</label><input id="d-y" type="text" value="2000">
+            <label for="d-m">月</label><input id="d-m" type="text" value="2">
+          </div>
+          <div class="actions"><button type="button" id="days-go">计算</button></div>
+        </div>
+
+        <div id="adv-error"></div>
+        <div class="result" id="adv-result"></div>
+      </div>
+    </section>
+
+    <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <div class="card">
+        <h2>AstroTime</h2>
+        <p>射电天文用的时间换算工具。本页覆盖原先 GTK 界面里的日期时间、年积日、时分秒、当前时间、LSMJD 和高级换算。</p>
+        <ul>
+          <li>公历 ↔ MJD ↔ JD ↔ 自 1950.0 起的秒数</li>
+          <li>年积日 ↔ 公历，时分秒 ↔ 总秒数</li>
+          <li>cal2mjd、ymd2jd、gre2mjd、caldays</li>
+        </ul>
+        <p>作者：Guo Shaoguang，sgguo@shao.ac.cn。上海天文台，中国科学院。</p>
+        <p>许可：GNU General Public License v3.0。</p>
+        <p>MJD 的日界是午夜。页面按公历日和日分数计算，不插入闰秒。系统显示的 Unix 时间戳来自浏览器时钟，和库函数的 1950 秒不是同一个零点。</p>
+      </div>
+    </section>
+
+    <footer>上海天文台 AstroTime · 打开 web/index.html 即可离线使用</footer>
+  </main>
+  <script src="astrotime.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
